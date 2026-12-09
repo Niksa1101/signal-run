@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 960 440">
+<title id="title">Signal Run — flight record illustration</title>
+<defs><pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#82998b" opacity=".4"/></pattern></defs>
+<rect width="960" height="440" fill="#d5d0c4"/>
+<path d="M36 30h888v380H36z" fill="#eee9dd" stroke="#b9b7a9"/>
+<path d="M66 98H435M66 365H435" stroke="#82877a"/>
+<g fill="#242824" font-family="monospace" font-size="16">
+<text x="66" y="72">FLIGHT RECORD / 06</text>
+<text x="66" y="339">DOCK / FOUNDRY / REACTOR</text>
+</g>
+<text x="64" y="193" fill="#242824" font-family="Georgia,serif" font-size="70">Signal Run</text>
+<g fill="#545951" font-family="sans-serif" font-size="20">
+<text x="68" y="232">Recover the cells.</text><text x="68" y="261">Read the patrols. Get out.</text></g>
+<rect x="475" y="58" width="421" height="324" rx="4" fill="#172723"/>
+<rect x="491" y="72" width="389" height="296" fill="url(#grid)"/>
+<path d="M495 151H875M495 225H875M495 299H875" stroke="#7f9e91" opacity=".24"/>
+<g fill="#cfff83">
+<path d="M553 132l9 11-9 11-9-11zM754 138l9 11-9 11-9-11zM573 272l9 11-9 11-9-11zM789 290l9 11-9 11-9-11z"/>
+</g>
+<g stroke="#cfff83" fill="none" stroke-width="2"><rect x="823" y="88" width="43" height="33" rx="4"/><path d="M838 96v17m7-17v17m7-17v17"/></g>
+<g fill="#da8274"><circle cx="695" cy="135" r="9"/><circle cx="814" cy="228" r="9"/><circle cx="613" cy="201" r="9"/></g>
+<g fill="#3b272a"><circle cx="695" cy="135" r="4"/><circle cx="814" cy="228" r="4"/><circle cx="613" cy="201" r="4"/></g>
+<circle cx="814" cy="228" r="13" fill="none" stroke="#efb080"/>
+<path d="M704 255l-17 25 14-5 11 7z" fill="#eff0d6"/>
+<path d="M688 284l-7 9m14-9l-5 14" stroke="#eff0d6" opacity=".41"/>
+</svg>

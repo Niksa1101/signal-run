@@ -1,0 +1,8 @@
+{
+  "name": "signal-run",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A three-sector arcade game built in Phaser 3.",
+  "scripts": { "test": "node --test tests/*.test.cjs" },
+  "engines": { "node": ">=20" }
+}
