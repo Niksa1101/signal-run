@@ -6,7 +6,9 @@ A short arcade game in Phaser 3. Recover the energy cells in three sectors, dodg
 
 ## Play
 
-Open `docs/index.html` in a browser. No build step; an internet connection is needed for the pinned Phaser 3.90.0 script.
+**[Play Signal Run in your browser](https://niksa1101.github.io/signal-run/)** · No download or sign-in required.
+
+To run locally, open `docs/index.html` in a browser. No build step; an internet connection is needed for the pinned Phaser 3.90.0 script.
 
 | Input | How to steer |
 | --- | --- |
@@ -34,7 +36,7 @@ DESIGN.md              Rules, design direction, and QA notes
 
 Run `npm test` with Node.js 20+. There are no npm dependencies to install.
 
-To host it with GitHub Pages, select **Settings → Pages → Deploy from a branch**, then **main /docs**.
+The public demo is served from `main` → `/docs` via GitHub Pages.
 
 ## Credits
 
