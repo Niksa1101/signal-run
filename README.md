@@ -17,6 +17,8 @@ To run locally, open `docs/index.html` in a browser. No build step; an internet 
 
 Collect every cell to open the gate. You have three hull points per sector. If you lose, you retry that sector rather than restarting the entire run.
 
+After clearing all three sectors, the finish screen shows your fastest total active flight time. Failed attempts do not add to that time. The record is saved in your browser on that device when local storage is available.
+
 ## How it works
 
 - **Dock → Foundry → Reactor.** Each sector has a different layout, more drones, and less time.
@@ -30,7 +32,7 @@ Collect every cell to open the gate. You have three hull points per sector. If y
 docs/index.html        Responsive interface and game entry point
 docs/game.js           Phaser scene, sector state, controls, and rendering
 docs/patrol.js         Patrol and pursuit logic
-tests/patrol.test.cjs  Deterministic simulation tests
+tests/                Patrol simulations and finish-screen record tests
 DESIGN.md              Rules, design direction, and QA notes
 ```
 

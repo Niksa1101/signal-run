@@ -10,6 +10,27 @@ const levels=[
   cells:[[425,426],[55,421],[65,257],[413,252],[79,77],[399,84],[240,213]],drones:5}
 ];
 const hit=(a,b,r)=>Math.hypot(a.x-b.x,a.y-b.y)<r;
+const recordKey='signal-run.best-active-flight-ms.v1';
+function readRecord(){
+  try {
+    const ms=Number(window.localStorage.getItem(recordKey));
+    return Number.isSafeInteger(ms)&&ms>0?ms:0;
+  } catch { return 0; }
+}
+let bestFlight=readRecord();
+function recordFlight(seconds){
+  const ms=Math.round(seconds*1000);
+  if (!Number.isSafeInteger(ms)||ms<=0) return '';
+  const saved=readRecord();
+  if(saved&&(!bestFlight||saved<bestFlight))bestFlight=saved;
+  const improved=!bestFlight||ms<bestFlight;
+  if(improved){
+    bestFlight=ms;
+    try { window.localStorage.setItem(recordKey,String(ms)); }
+    catch { /* Keep the record in memory when storage is unavailable. */ }
+  }
+  return (improved?' New personal best: ':' Personal best: ')+(bestFlight/1000).toFixed(1)+'s.';
+}
 if (!window.Phaser){$('start').textContent='Game engine unavailable';$('brief').textContent='Check your connection and reload to try again.';}
 else {
 class Run extends Phaser.Scene {
@@ -63,7 +84,7 @@ class Run extends Phaser.Scene {
     this.finished=last;
     $('mode').textContent=last?'Station cleared':win?'Sector cleared':'Signal lost';
     $('title').textContent=last?'Run complete':win?'Gate secured':this.hull?'Time ran out':'Hull lost';
-    $('brief').textContent=last?'All three sectors cleared in '+this.completed.toFixed(1)+'s of active flight.':
+    $('brief').textContent=last?'All three sectors cleared in '+this.completed.toFixed(1)+'s of active flight.'+recordFlight(this.completed):
       win?this.level.name+' is clear. Next: '+levels[this.stage+1].name+'. Your hull will be restored.':
       this.count+' / '+this.cells.length+' recovered. Retry '+this.level.name+' without losing earlier sectors.';
     if(win&&!last){this.stage++;$('start').textContent='Enter '+levels[this.stage].name;}
