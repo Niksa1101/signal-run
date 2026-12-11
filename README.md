@@ -17,6 +17,8 @@ To run locally, open `docs/index.html` in a browser. No build step; an internet 
 
 Collect every cell to open the gate. You have three hull points per sector. If you lose, you retry that sector rather than restarting the entire run.
 
+Tap **Pause**, or press **P** or **Esc**, to stop the mission timer and movement. Use **Resume mission** or the same key to continue in place.
+
 After clearing all three sectors, the finish screen shows your fastest total active flight time. Failed attempts do not add to that time. The record is saved in your browser on that device when local storage is available.
 
 ## How it works

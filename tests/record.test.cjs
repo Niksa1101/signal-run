@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const source = fs.readFileSync(require.resolve('../docs/game.js'), 'utf8');
 
 function loadGame(storage) {
-  const ui = Object.fromEntries(['mode','title','brief','start','overlay']
+  const ui = Object.fromEntries(['mode','title','brief','start','overlay','pause']
     .map(id => [id, {textContent:'', focus(){}}]));
   let Scene;
   const window = {Phaser:true};

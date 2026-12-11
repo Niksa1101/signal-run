@@ -44,6 +44,15 @@ class Run extends Phaser.Scene {
     this.input.on('pointerdown',p=>this.setGoal(p));
     this.input.on('pointermove',p=>{if(p.isDown)this.setGoal(p);});
     $('start').onclick=()=>this.begin();
+    $('pause').onclick=() => this.togglePause();
+    $('resume').onclick=() => this.togglePause();
+    const pauseKey = event => {
+      if (event.defaultPrevented || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+      if (event.code !== 'Escape' && event.code !== 'KeyP') return;
+      if (this.togglePause()) event.preventDefault();
+    };
+    window.addEventListener('keydown', pauseKey);
+    this.events.once('shutdown', () => window.removeEventListener('keydown', pauseKey));
     $('start').disabled=false;$('start').textContent='Start mission';
     this.stage=0;this.completed=0;this.finished=false;this.loadSector();
   }
@@ -54,7 +63,7 @@ class Run extends Phaser.Scene {
     this.gate={x:gate[0],y:gate[1]};
     this.patrols=Array.from({length:drones},()=>Patrol.spawn(W,H,this.ship,this.gate));
     this.cells=cells.map(([x,y])=>({x,y,on:true}));
-    this.t=0;this.hull=3;this.count=0;this.goal=null;this.inv=0;this.sparks=[];this.running=false;
+    this.t=0;this.hull=3;this.count=0;this.goal=null;this.inv=0;this.sparks=[];this.running=false;this.paused=false;
     $('sector').textContent=String(this.stage+1).padStart(2,'0')+' / '+this.level.name;
 
     document.querySelectorAll('.steps li').forEach((el,i)=>{
@@ -66,8 +75,18 @@ class Run extends Phaser.Scene {
   begin(){
     if(this.finished){this.stage=0;this.completed=0;this.finished=false;}
     this.loadSector();this.running=true;$('overlay').hidden=true;$('start').blur();
+    $('pause').hidden=false;
   }
-  setGoal(p){if(this.running)this.goal={x:Phaser.Math.Clamp(p.x,23,W-23),y:Phaser.Math.Clamp(p.y,30,H-24)};}
+  togglePause(){
+    if (!this.running) return false;
+    this.paused=!this.paused;
+    this.goal=null;
+    $('pause-overlay').hidden=!this.paused;
+    $('pause').hidden=this.paused;
+    $(this.paused?'resume':'pause').focus({preventScroll:true});
+    return true;
+  }
+  setGoal(p){if(this.running&&!this.paused)this.goal={x:Phaser.Math.Clamp(p.x,23,W-23),y:Phaser.Math.Clamp(p.y,30,H-24)};}
   hud(){
     const n=this.cells.length,seconds=Math.max(0,Math.ceil(this.level.time-this.t));
     const gate=this.count===n?'Gate open':'Gate locked';
@@ -79,6 +98,7 @@ class Run extends Phaser.Scene {
   }
   end(win){
     this.running=false;
+    $('pause').hidden=true;
     if(win)this.completed+=this.t;
     const last=win&&this.stage===levels.length-1;
     this.finished=last;
@@ -98,7 +118,7 @@ class Run extends Phaser.Scene {
     }
   }
   update(_,delta){
-    if(!this.running)return;
+    if(!this.running||this.paused)return;
     const dt=Math.min(delta,40)/1000;
     this.t+=dt;this.inv=Math.max(0,this.inv-dt);
     const k=this.keys,p=this.ship;

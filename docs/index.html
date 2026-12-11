@@ -42,6 +42,9 @@ p{font-size:1rem;line-height:1.5;color:#e3e4d7;margin:0 0 16px}
 button{border:1px solid #e3ddce;border-radius:3px;background:#eee9dd;color:#222622;font:600 1rem system-ui,sans-serif;min-height:44px;padding:8px 16px;cursor:pointer}
 button:disabled{opacity:.68}
 button:focus-visible{outline:2px solid #fff8df;outline-offset:4px}
+#pause{min-width:64px;min-height:44px;padding:4px 10px;font-size:.8rem;border-color:#777b6b}
+#pause:focus-visible{outline-color:var(--ink)}
+.bottom{min-height:44px;align-items:center}
 .controls{display:block;color:#c5caba;line-height:1.65;margin-top:12px}
 kbd{padding:1px 4px;border:1px solid #72796b;border-radius:3px}
 .bottom{margin-top:8px;line-height:1.4}
@@ -63,10 +66,15 @@ kbd{padding:1px 4px;border:1px solid #72796b;border-radius:3px}
   <div class="sheet"><div class="kicker mono" id="mode">Station 06 / Field briefing</div><h1 id="title">Cross the station</h1>
   <p id="brief">Collect every cell and extract. Drones briefly follow your ship if you pass too close.</p>
   <button type="button" id="start" disabled>Loading…</button>
-  <small class="controls">Tap or drag to steer<br><kbd>WASD</kbd> or <kbd>Arrow keys</kbd></small></div>
+  <small class="controls">Tap or drag to steer<br><kbd>WASD</kbd> or <kbd>Arrow keys</kbd><br><kbd>P</kbd> or <kbd>Esc</kbd> to pause</small></div>
+ </section>
+ <section class="overlay" id="pause-overlay" aria-labelledby="pause-title" hidden>
+  <div class="sheet"><div class="kicker mono">Flight on hold</div><h1 id="pause-title">Paused</h1>
+  <p>The mission timer is stopped.</p>
+  <button type="button" id="resume">Resume mission</button></div>
  </section>
 </div>
-<footer class="bottom"><span class="foot-label"><i class="symbol" aria-hidden="true"></i>Energy cell</span><span class="foot-label"><i class="symbol drone" aria-hidden="true"></i>Patrol drone</span></footer>
+<footer class="bottom"><span class="foot-label"><i class="symbol" aria-hidden="true"></i>Energy cell</span><span class="foot-label"><i class="symbol drone" aria-hidden="true"></i>Patrol drone</span><button type="button" id="pause" hidden>Pause</button></footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
 <script src="patrol.js"></script>
