@@ -24,7 +24,7 @@ After clearing all three sectors, the finish screen shows your fastest total act
 ## How it works
 
 - **Dock → Foundry → Reactor.** Each sector has a different layout, more drones, and less time.
-- **Drone behavior.** Drones choose waypoints across the entire arena. Passing close triggers a brief chase; the ring indicates active pursuit. Drones break off at longer range and have a cooldown before chasing again.
+- **Drone behavior.** Drones choose waypoints across the entire arena. Passing close triggers a brief chase; a high-contrast `!` marks each pursuing drone, and the status line announces how many are chasing. Drones break off at longer range and have a cooldown before chasing again.
 - **Rendering.** The station grid and survey marks draw once per sector. The moving sprites and effects draw on a separate Phaser Graphics layer.
 - **Controls.** Pointer and keyboard steering share the same capped movement speed, including diagonals.
 
@@ -34,7 +34,7 @@ After clearing all three sectors, the finish screen shows your fastest total act
 docs/index.html        Responsive interface and game entry point
 docs/game.js           Phaser scene, sector state, controls, and rendering
 docs/patrol.js         Patrol and pursuit logic
-tests/                Patrol simulations and finish-screen record tests
+tests/                Patrol, pursuit HUD, pause, and flight-record tests
 DESIGN.md              Rules, design direction, and QA notes
 ```
 

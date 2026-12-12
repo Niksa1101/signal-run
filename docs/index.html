@@ -50,7 +50,8 @@ kbd{padding:1px 4px;border:1px solid #72796b;border-radius:3px}
 .bottom{margin-top:8px;line-height:1.4}
 .foot-label{display:flex;gap:6px;align-items:center}
 .symbol{width:8px;height:8px;display:inline-block;background:#63854b;transform:rotate(45deg);flex:none}
-.symbol.drone{background:#a94136;border-radius:50%;transform:none}
+.pursuit{margin-right:auto;line-height:1.2}
+.pursuit.active{font-weight:700;color:var(--ink)}
 @media(max-width:360px){main{padding-inline:12px}.hud>div{padding-inline:4px}.deck{gap:8px}.steps li{width:12px}}
 @media(max-height:740px) and (min-width:550px){main{width:min(524px,calc((100svh - 170px)*.906 + 42px))}}
 </style>
@@ -64,7 +65,7 @@ kbd{padding:1px 4px;border:1px solid #72796b;border-radius:3px}
  <div id="game"></div>
  <section class="overlay" id="overlay">
   <div class="sheet"><div class="kicker mono" id="mode">Station 06 / Field briefing</div><h1 id="title">Cross the station</h1>
-  <p id="brief">Collect every cell and extract. Drones briefly follow your ship if you pass too close.</p>
+  <p id="brief">Collect every cell and extract. Drones briefly follow if you pass too close. A ! marker means a drone is chasing you.</p>
   <button type="button" id="start" disabled>Loading…</button>
   <small class="controls">Tap or drag to steer<br><kbd>WASD</kbd> or <kbd>Arrow keys</kbd><br><kbd>P</kbd> or <kbd>Esc</kbd> to pause</small></div>
  </section>
@@ -74,7 +75,7 @@ kbd{padding:1px 4px;border:1px solid #72796b;border-radius:3px}
   <button type="button" id="resume">Resume mission</button></div>
  </section>
 </div>
-<footer class="bottom"><span class="foot-label"><i class="symbol" aria-hidden="true"></i>Energy cell</span><span class="foot-label"><i class="symbol drone" aria-hidden="true"></i>Patrol drone</span><button type="button" id="pause" hidden>Pause</button></footer>
+<footer class="bottom"><span class="foot-label"><i class="symbol" aria-hidden="true"></i>Energy cell</span><span id="pursuit" class="pursuit mono" role="status" aria-atomic="true">No pursuit</span><button type="button" id="pause" hidden>Pause</button></footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
 <script src="patrol.js"></script>

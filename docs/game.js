@@ -87,7 +87,14 @@ class Run extends Phaser.Scene {
     return true;
   }
   setGoal(p){if(this.running&&!this.paused)this.goal={x:Phaser.Math.Clamp(p.x,23,W-23),y:Phaser.Math.Clamp(p.y,30,H-24)};}
+  pursuit(count){
+    const label=$('pursuit');
+    const next=count===0?'No pursuit':count===1?'1 drone pursuing':count+' drones pursuing';
+    if(label.textContent!==next) label.textContent=next;
+    label.classList.toggle('active',count>0);
+  }
   hud(){
+    this.pursuit(this.running?this.patrols.filter(drone=>drone.follow>0).length:0);
     const n=this.cells.length,seconds=Math.max(0,Math.ceil(this.level.time-this.t));
     const gate=this.count===n?'Gate open':'Gate locked';
     const values={cells:this.count+' / '+n,hull:String(this.hull),clock:seconds+'s',gate};
@@ -99,6 +106,7 @@ class Run extends Phaser.Scene {
   end(win){
     this.running=false;
     $('pause').hidden=true;
+    this.pursuit(0);
     if(win)this.completed+=this.t;
     const last=win&&this.stage===levels.length-1;
     this.finished=last;
@@ -168,7 +176,11 @@ class Run extends Phaser.Scene {
       g.fillStyle(d.follow?0xffa06d:0xd17768);g.fillCircle(d.x,d.y,11);
       g.fillStyle(0x271e20);g.fillCircle(d.x,d.y,7);
       g.fillStyle(d.follow?0xffd1a5:0xe2a292);g.fillCircle(d.x+Math.cos(d.angle)*5,d.y+Math.sin(d.angle)*5,3);
-      if(d.follow){g.lineStyle(1,0xffb27f);g.strokeCircle(d.x,d.y,15);}
+      if(d.follow>0){
+        // Shape and contrast indicate active pursuit even without hue.
+        g.fillStyle(0xfff5de);g.fillCircle(d.x,d.y-20,7);
+        g.fillStyle(0x271e20);g.fillRect(d.x-1,d.y-24,2,5);g.fillRect(d.x-1,d.y-18,2,2);
+      }
     }
     const open=this.count===this.cells.length, gateColor=open?0xcfff83:0x668995;
     g.fillStyle(gateColor,open?.16:.10);g.fillRoundedRect(GATE.x-29,GATE.y-24,58,48,9);

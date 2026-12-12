@@ -56,3 +56,13 @@ test('a chase stops early when the player escapes detection range', () => {
   assert.equal(drone.follow, 0);
   assert(drone.cooldown > 0 && drone.goal);
 });
+
+test('pursuit thresholds at exactly 94 and 132 preserve their intended boundaries', () => {
+  const patrol = { x:150, y:200, follow:0, cooldown:0, goal:{x:150,y:200} };
+  tick(patrol, { x:244, y:200 });
+  assert.equal(patrol.follow, 0);
+  const pursuing = { x:150, y:200, follow:.5, cooldown:0, goal:null };
+  tick(pursuing, { x:282, y:200 });
+  assert.equal(pursuing.follow, 0);
+  assert.equal(pursuing.cooldown, 2.65);
+});
