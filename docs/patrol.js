@@ -25,6 +25,7 @@ const Patrol = (() => {
     return { ...position, goal: null, follow: 0, cooldown: between(.7, 1.4, rng), angle: between(-Math.PI, Math.PI, rng) };
   }
 
+  // Advance one drone by dt seconds: chase the player or head to a waypoint.
   function step(drone, player, speed, dt, width, height, rng = Math.random) {
     drone.cooldown = Math.max(0, drone.cooldown - dt);
     if (drone.follow > 0) {
