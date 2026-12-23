@@ -12,6 +12,7 @@ const Patrol = (() => {
     y: between(30, height - 26, rng)
   });
 
+  // Pick a random start point kept away from the ship and the gate.
   function spawn(width, height, ship, gate, rng = Math.random) {
     let position = point(width, height, rng);
     for (let i = 0; i < 24 && (distance(position, ship) < 135 || distance(position, gate) < 58); i++) {
