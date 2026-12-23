@@ -34,7 +34,7 @@ After clearing all three sectors, the finish screen shows your fastest total act
 docs/index.html        Responsive interface and game entry point
 docs/game.js           Phaser scene, sector state, controls, and rendering
 docs/patrol.js         Patrol and pursuit logic
-tests/                Patrol, pursuit HUD, pause, and flight-record tests
+tests/                 Patrol, pursuit HUD, pause, and flight-record tests
 DESIGN.md              Rules, design direction, and QA notes
 ```
 
