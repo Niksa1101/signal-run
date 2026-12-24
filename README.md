@@ -36,6 +36,8 @@ docs/game.js           Phaser scene, sector state, controls, and rendering
 docs/patrol.js         Patrol and pursuit logic
 tests/                 Patrol, pursuit HUD, pause, and flight-record tests
 DESIGN.md              Rules, design direction, and QA notes
+preview.svg            README illustration
+package.json           Test script and Node.js version requirement
 ```
 
 Run `npm test` with Node.js 20+. There are no npm dependencies to install.
