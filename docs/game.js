@@ -18,6 +18,7 @@ function readRecord(){
   } catch { return 0; }
 }
 let bestFlight=readRecord();
+// Re-read storage first so a faster time saved by another tab is kept.
 function recordFlight(seconds){
   const ms=Math.round(seconds*1000);
   if (!Number.isSafeInteger(ms)||ms<=0) return '';
