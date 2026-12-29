@@ -1,6 +1,7 @@
 'use strict';
 
 const Patrol = (() => {
+  // Ranges are in playfield units, durations in seconds.
   const sense = 94;
   const breakRange = 132;
   const followSeconds = 0.82;
