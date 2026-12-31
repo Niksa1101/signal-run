@@ -146,6 +146,7 @@ class Run extends Phaser.Scene {
     for(const c of this.cells)if(c.on&&hit(p,c,23)){c.on=false;this.count++;this.burst(c,0xcfff83,12);}
     for(const d of this.patrols){
       Patrol.step(d,p,this.level.speed,dt,W,H);
+      // inv gives a short grace period so one contact costs one hull point.
       if(this.inv===0&&hit(p,d,28)){this.inv=1.15;this.hull--;this.burst(p,0xff796f,16);this.cameras.main.shake(120,.006);}
     }
     this.sparks=this.sparks.filter(s=>s.life>0);
