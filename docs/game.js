@@ -9,6 +9,7 @@ const levels=[
  {name:'Reactor',color:0xc5a3ff,bg:0x191525,time:34,speed:104,spawn:[240,471],gate:[241,60],
   cells:[[425,426],[55,421],[65,257],[413,252],[79,77],[399,84],[240,213]],drones:5}
 ];
+// True when the centers of a and b are less than r playfield units apart.
 const hit=(a,b,r)=>Math.hypot(a.x-b.x,a.y-b.y)<r;
 const recordKey='signal-run.best-active-flight-ms.v1';
 function readRecord(){
