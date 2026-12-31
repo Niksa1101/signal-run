@@ -128,6 +128,7 @@ class Run extends Phaser.Scene {
   }
   update(_,delta){
     if(!this.running||this.paused)return;
+    // Cap long frames so a stall cannot make the simulation jump ahead.
     const dt=Math.min(delta,40)/1000;
     this.t+=dt;this.inv=Math.max(0,this.inv-dt);
     const k=this.keys,p=this.ship;
